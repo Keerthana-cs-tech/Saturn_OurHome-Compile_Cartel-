@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saturn: Our New Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --saturn-orange: #FFA500;
+            --saturn-yellow: #FFD700;
+            --saturn-blue: #1E90FF;
+            --space-black: #0C0C1E;
+            --space-purple: #4B0082;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, var(--space-black), var(--space-purple));
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .saturn-bg {
+            background: url(images/saturn1.jpg);
+            /* background-size: contain;   */
+            height: 85vh;
+            /* position: relative;  */
+        }
+        
+        .navbar {
+            background-color: rgba(12, 12, 30, 0.8) !important;
+            backdrop-filter: blur(10px);
+        }
+        
+        .hero-section {
+            padding-top: 100px;
+            text-align: center;
+        }
+        
+        .fact-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .fact-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .booking-card {
+            background: rgba(30, 144, 255, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 2px solid var(--saturn-blue);
+        }
+        
+        .city-name {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            color: var(--saturn-yellow);
+        }
+        
+        .ring-city {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px 20px;
+            background: rgba(255, 215, 0, 0.2);
+            border-radius: 30px;
+            border: 1px solid var(--saturn-yellow);
+            transition: all 0.3s ease;
+        }
+        
+        .ring-city:hover {
+            transform: scale(1.05);
+            background: rgba(255, 215, 0, 0.3);
+            cursor: pointer;
+        }
+        
+        .btn-saturn {
+            background: linear-gradient(to right, var(--saturn-orange), var(--saturn-yellow));
+            color: var(--space-black);
+            font-weight: bold;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 30px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-saturn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--saturn-yellow);
+            color: var(--space-black);
+        }
+        
+        .ticket-popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 350px;
+            background: linear-gradient(135deg, #0C0C1E, #4B0082);
+            border: 3px solid var(--saturn-yellow);
+            border-radius: 20px;
+            padding: 25px;
+            z-index: 1000;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+        
+        .ticket-header {
+            text-align: center;
+            border-bottom: 2px dashed var(--saturn-yellow);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .close-ticket {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--saturn-yellow);
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle linear infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        .section-title {
+            text-align: center;
+            margin: 40px 0;
+            color: var(--saturn-yellow);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: var(--saturn-yellow);
+            margin: 10px auto;
+        }
+        
+        .approach-date {
+            background: rgba(255, 215, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            border: 1px solid var(--saturn-yellow);
+        }
+        
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.2);
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--saturn-yellow);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--saturn-yellow);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .citizenship-card {
+            border: 2px solid gold;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 140, 0, 0.1));
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 215, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Star background -->
+    <div class="stars"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-planet-ringed"></i> Saturn: Our New Home
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#facts">Facts</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#booking">Book Now</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cities">Ring Cities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#citizenship">Citizenship</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container-fluid saturn-bg">
+        <div class="container hero-section">
+            <h1 class="display-3 fw-bold">SATURN: Our Planet</h1>
+            <p class="lead">The most magnificent planet in our solar system is now open for colonization!</p>
+            <a href="#booking" class="btn btn-saturn btn-lg mt-3">Book Your Ticket Now</a>
+        </div>
+    </div>
+
+    <!-- Saturn Facts -->
+    <div class="container py-5" id="facts">
+        <h2 class="section-title">Incredible Saturn Facts</h2>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="fact-card">
+                    <h3><i class="fas fa-ruler-combined"></i> Size & Scale</h3>
+                    <p>Saturn is the second-largest planet in our solar system with a radius of 58,232 km. That's about 9 times larger than Earth! If Saturn were placed in a giant bathtub, it would float because its density is less than water.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="fact-card">
+                    <h3><i class="fas fa-moon"></i> Moon Count</h3>
+                    <p>Saturn has at least 146 moons and moonlets, each with unique characteristics. The largest moon, Titan, is even bigger than the planet Mercury! Our favorite is Pan, which looks like a cosmic ravioli.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="fact-card">
+                    <h3><i class="fas fa-ring"></i> Spectacular Rings</h3>
+                    <p>Saturn's rings are made of billions of ice particles, ranging from tiny grains to chunks the size of mountains. The main rings extend up to 282,000 km from the planet but are only about 10 meters thick on average.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="fact-card">
+                    <h3><i class="fas fa-sun"></i> Day & Night</h3>
+                    <p>A day on Saturn is only 10.7 hours long, but a year lasts 29.4 Earth years. Due to its tilt, seasons on Saturn last more than 7 Earth years each. Imagine celebrating a 7-year-long Christmas!</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="approach-date">
+            <h3><i class="fas fa-rocket"></i> Next Close Approach to Earth</h3>
+            <p class="mb-1">Mark your calendars! Saturn will be at opposition on <strong>September 21, 2025</strong></p>
+            <p class="mb-0">This is when Saturn will be closest to Earth, at a mere 1.3 billion km away!</p>
+        </div>
+    </div>
+
+    <!-- Booking Section -->
+    <div class="container py-5" id="booking">
+        <h2 class="section-title">Book Your Saturn Experience</h2>
+        
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 bg-dark text-white">
+                    <img src="images/land.png" class="card-img-top" alt="Buy Land on Saturn">
+                    <div class="card-body">
+                        <h5 class="card-title">Buy Land on Saturn</h5>
+                        <p class="card-text">Own a piece of Saturn! Our premium plots offer breathtaking ring views and low gravity fun.</p>
+                        <p class="fw-bold">Starting at $99,999</p>
+                        <a href="land.html" class="btn btn-saturn w-100" onclick="showTicket('Land Purchase')">Purchase Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 bg-dark text-white">
+                    <img src="images/ring.jpg" class="card-img-top" alt="Book Apartments">
+                    <div class="card-body">
+                        <h5 class="card-title">Ring-Side Apartments</h5>
+                        <p class="card-text">Luxury apartments with panoramic views of Saturn's rings. Zero-gravity swimming pools included!</p>
+                        <p class="fw-bold">Starting at $499,999</p>
+                        <a href="apartment.html" class="btn btn-saturn w-100" onclick="showTicket('Apartment Booking')">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 bg-dark text-white">
+                    <img src="images/saturn-moons.jpg"card-img-top" alt="Vacation Packages">
+                    <div class="card-body">
+                        <h5 class="card-title">Vacation Packages</h5>
+                        <p class="card-text">7-day all-inclusive vacation packages. Includes ring skiing and moon hopping adventures!</p>
+                        <p class="fw-bold">Starting at $299,999</p>
+                        <a href="#" class="btn btn-saturn w-100" onclick="showTicket('Vacation Package')">Book Vacation</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Citizenship Section -->
+    <div class="container py-5" id="citizenship">
+        <h2 class="section-title">Saturn Citizenship</h2>
+        
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card citizenship-card h-100 bg-dark text-white pulse">
+                    <div class="card-header text-center">
+                        <h4><i class="fas fa-passport"></i> Become a Saturn Citizen!</h4>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Benefits of Saturn Citizenship:</h5>
+                        <ul>
+                            <li>Exclusive access to all ring cities</li>
+                            <li>Voting rights in Saturn's planetary government</li>
+                            <li>Free transportation between Saturn's moons</li>
+                            <li>Tax benefits for the first 100 Earth years</li>
+                            <li>Priority access to new land developments</li>
+                        </ul>
+                        <p class="fw-bold mt-3">Limited Time Offer: $799,999</p>
+                        <p class="fst-italic">Includes full relocation package and citizenship ceremony</p>
+                        <div class="text-center mt-4">
+                            <a href="citizenship.html" class="btn btn-saturn btn-lg" onclick="showTicket('Citizenship Package')">Apply for Citizenship</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ring Cities -->
+    <div class="container py-5" id="cities">
+        <h2 class="section-title">Cities in Saturn's Rings</h2>
+        <p class="text-center lead mb-5">Our newly established cities offer unique living experiences in Saturn's magnificent rings:</p>
+        
+        <div class="row text-center">
+            <div class="col-md-3 col-6 mb-4">
+                <a href="#" onclick="showCityInfo('Circulus')">
+                    <div class="ring-city">
+                        <h4 class="city-name">Circulus</h4>
+                        <p>The capital city</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <a href="#" onclick="showCityInfo('Iceville')">
+                    <div class="ring-city">
+                        <h4 class="city-name">Iceville</h4>
+                        <p>Made of pure ice</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <a href="#" onclick="showCityInfo('Ringtopia')">
+                    <div class="ring-city">
+                        <h4 class="city-name">Ringtopia</h4>
+                        <p>Utopian community</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <a href="#" onclick="showCityInfo('Zero-G Central')">
+                    <div class="ring-city">
+                        <h4 class="city-name">Zero-G Central</h4>
+                        <p>For sports enthusiasts</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <a href="#" onclick="showCityInfo('Titan View')">
+                    <div class="ring-city">
+                        <h4 class="city-name">Titan View</h4>
+                        <p>Best moon vistas</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <a href="#" onclick="showCityInfo('Diamond Downs')">
+                    <div class="ring-city">
+                        <h4 class="city-name">Diamond Downs</h4>
+                        <p>Luxury district</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <a href="#" onclick="showCityInfo('Aurora Heights')">
+                    <div class="ring-city">
+                        <h4 class="city-name">Aurora Heights</h4>
+                        <p>Northern lights show</p>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <a href="#" onclick="showCityInfo('Orbit City')">
+                    <div class="ring-city">
+                        <h4 class="city-name">Orbit City</h4>
+                        <p>Floating metropolis</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ticket Popup -->
+    <div class="ticket-popup" id="ticketPopup">
+        <div class="close-ticket" onclick="closeTicket()">&times;</div>
+        <div class="ticket-header">
+            <h3><i class="fas fa-ticket-alt"></i> Your Saturn Pass</h3>
+        </div>
+        <div class="ticket-body">
+            <p><strong>Package:</strong> <span id="packageType">Vacation Package</span></p>
+            <p><strong>Passenger:</strong> Cosmic Explorer</p>
+            <p><strong>Departure:</strong> Earth Spaceport</p>
+            <p><strong>Destination:</strong> Saturn Rings</p>
+            <p><strong>Date:</strong> August 27, 2025</p>
+            <p><strong>Flight:</strong> SRN-2025-08</p>
+            <p class="text-center mt-3"><i class="fas fa-barcode fa-3x"></i></p>
+            <p class="text-center">Show this barcode at boarding</p>
+        </div>
+    </div>
+
+    <!-- City Info Popup -->
+    <div class="ticket-popup" id="cityPopup">
+        <div class="close-ticket" onclick="closeCityPopup()">&times;</div>
+        <div class="ticket-header">
+            <h3><i class="fas fa-city"></i> <span id="cityName">City Name</span></h3>
+        </div>
+        <div class="ticket-body">
+            <p id="cityDescription">City description will appear here.</p>
+            <div class="text-center mt-3">
+                <a href="#booking" class="btn btn-saturn" onclick="closeCityPopup()">Book Now</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Explore Saturn</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#facts" class="text-light">Saturn Facts</a></li>
+                        <li><a href="#booking" class="text-light">Booking Options</a></li>
+                        <li><a href="#cities" class="text-light">Ring Cities</a></li>
+                        <li><a href="#citizenship" class="text-light">Citizenship</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>Connect With Us</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-light"><i class="fab fa-facebook fa-2x"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-twitter fa-2x"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-instagram fa-2x"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-tiktok fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>© 2025 Saturn Colonization Initiative | A Fun Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Create starry background
+        function createStars() {
+            const stars = document.querySelector('.stars');
+            const starsCount = 200;
+            
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                const size = Math.random() * 3;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                
+                star.style.animationDuration = (Math.random() * 5 + 3) + 's';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                
+                stars.appendChild(star);
+            }
+        }
+        
+        // Show ticket popup
+        function showTicket(packageType) {
+            document.getElementById('packageType').textContent = packageType;
+            document.getElementById('ticketPopup').style.display = 'block';
+        }
+        
+        // Close ticket popup
+        function closeTicket() {
+            document.getElementById('ticketPopup').style.display = 'none';
+        }
+        
+        // Show city info popup
+        function showCityInfo(cityName) {
+            const cityPopup = document.getElementById('cityPopup');
+            const cityNameElement = document.getElementById('cityName');
+            const cityDescription = document.getElementById('cityDescription');
+            
+            cityNameElement.textContent = cityName;
+            
+            // Set different descriptions based on city
+            const cityDescriptions = {
+                'Circulus': 'The capital city of Saturn, located at the center of the rings. Features zero-gravity shopping malls and the famous Ringside Plaza.',
+                'Iceville': 'A city made entirely of ice harvested from Saturn\'s rings. Enjoy ice sculpting competitions and sub-zero sports all year round!',
+                'Ringtopia': 'A utopian community designed by Earth\'s top architects. Features self-sustaining ecosystems and harmonious living spaces.',
+                'Zero-G Central': 'The sports capital of Saturn. Home to the Saturn Gravity Games and zero-gravity athletic training facilities.',
+                'Titan View': 'Perched on the outer rings, this city offers breathtaking views of Saturn\'s largest moon, Titan. Perfect for moon gazers!',
+                'Diamond Downs': 'The luxury district of Saturn. Features diamond-encrusted buildings and exclusive resorts for the elite.',
+                'Aurora Heights': 'Named for the spectacular aurora displays that illuminate Saturn\'s atmosphere. Best views in the solar system!',
+                'Orbit City': 'A floating metropolis that slowly orbits Saturn, providing ever-changing views of the planet and its magnificent rings.'
+            };
+            
+            cityDescription.textContent = cityDescriptions[cityName] || 'A beautiful city in Saturn\'s rings with unique attractions and amenities.';
+            
+            cityPopup.style.display = 'block';
+        }
+        
+        // Close city popup
+        function closeCityPopup() {
+            document.getElementById('cityPopup').style.display = 'none';
+        }
+        
+        // Initialize when page loads
+        window.onload = function() {
+            createStars();
+            
+            // Add smooth scrolling to all links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    if(this.getAttribute('href') !== '#') {
+                        e.preventDefault();
+                        
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if(target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+        };
+    </script>
+</body>
+</html>
